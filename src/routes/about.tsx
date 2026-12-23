@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles, Award, Heart, Scroll } from "lucide-react";
+import { EnquireButton } from "@/components/WhatsAppLink";
 import { academyData } from "@/data/academy";
 
 export const Route = createFileRoute("/about")({
@@ -92,12 +93,12 @@ function AboutPage() {
               >
                 Explore Classes
               </Link>
-              <Link
-                to="/contact"
-                className="btn-label rounded-sm border border-border px-8 py-4 text-center text-foreground transition-colors hover:bg-secondary"
+              <EnquireButton
+                tone="burgundy"
+                message="Hello Shreenatika, I would like to ask about mentorship with Muktashree."
               >
-                Enquire for Mentorship
-              </Link>
+                Enquire for mentorship
+              </EnquireButton>
             </div>
           </div>
         </div>

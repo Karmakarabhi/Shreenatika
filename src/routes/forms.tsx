@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles, Feather, Compass, Layers } from "lucide-react";
+import { EnquireButton } from "@/components/WhatsAppLink";
 import { academyData } from "@/data/academy";
 
 export const Route = createFileRoute("/forms")({
@@ -34,7 +35,7 @@ function DanceFormsPage() {
             <article
               key={form.id}
               id={form.id}
-              className="grid gap-10 lg:grid-cols-12 lg:gap-16 items-center scroll-mt-24"
+              className="grid gap-10 lg:grid-cols-12 lg:gap-16 items-center scroll-mt-10"
             >
               {/* Form Visual Image */}
               <div className={`lg:col-span-5 ${form.offset ? "lg:order-2" : "lg:order-1"}`}>
@@ -44,7 +45,7 @@ function DanceFormsPage() {
                     alt={form.alt}
                     className="aspect-[3/4] max-h-[520px] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute top-4 left-4 bg-charcoal/80 text-rose-gold px-4 py-1 font-serif text-xl border border-rose-gold/30 backdrop-blur-md rounded-sm">
+                  <div className="absolute top-4 left-4 bg-primary text-ivory px-4 py-1 font-serif text-xl border border-rose-gold/30 backdrop-blur-md rounded-sm">
                     {form.n}
                   </div>
                   <div className="absolute bottom-4 right-4 bg-background/85 backdrop-blur-md px-4 py-2 text-xs font-semibold text-primary uppercase tracking-widest rounded-sm">
@@ -58,7 +59,7 @@ function DanceFormsPage() {
                 className={`lg:col-span-7 ${form.offset ? "lg:order-1" : "lg:order-2"} flex flex-col gap-6`}
               >
                 <div>
-                  <span className="label-caps text-rose-gold font-semibold uppercase tracking-widest">
+                  <span className="label-caps text-primary font-semibold uppercase tracking-widest">
                     {form.tagline}
                   </span>
                   <h2 className="display-serif text-3xl sm:text-5xl text-primary mt-1">
@@ -122,10 +123,10 @@ function DanceFormsPage() {
       </section>
 
       {/* SYNTHESIS & CALLOUT */}
-      <section className="bg-charcoal py-20 px-gutter text-ivory text-center">
+      <section className="bg-primary py-20 px-gutter text-ivory text-center">
         <div className="mx-auto max-w-3xl flex flex-col items-center gap-6">
-          <Sparkles className="h-8 w-8 text-rose-gold" />
-          <h2 className="display-serif text-3xl sm:text-4xl text-rose-gold">
+          <Sparkles className="h-8 w-8 text-ivory" />
+          <h2 className="display-serif text-3xl sm:text-4xl text-ivory">
             Harmonious Synthesis of Indian Classical Heritage
           </h2>
           <p className="text-ivory/80 text-base leading-relaxed">
@@ -133,12 +134,12 @@ function DanceFormsPage() {
             crisp mathematical geometry (Bharatanatyam), and poetic Tagorean lyricism (Rabindra
             Nritya).
           </p>
-          <Link
-            to="/contact"
-            className="btn-label mt-4 rounded-sm border border-rose-gold/60 px-8 py-4 text-rose-gold hover:bg-rose-gold hover:text-charcoal transition-colors text-sm font-semibold uppercase tracking-wider"
+          <EnquireButton
+            tone="gold"
+            message="Hello Shreenatika, I would like to know more about the dance forms you teach."
           >
-            Enquire About Disciplines
-          </Link>
+            Ask about the dance forms
+          </EnquireButton>
         </div>
       </section>
     </main>

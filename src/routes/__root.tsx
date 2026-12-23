@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
+import { BackToTop } from "../components/layout/BackToTop";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -84,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Shreenatika is an Indian classical dance academy led by Muktashree Sinha, teaching Manipuri, Bharatanatyam and Rabindra Nritya.",
+          "Shreenatika is an Indian classical dance academy led by Muktashree Sinha, teaching Manipuri, Bharatanatyam and Rabindra Nritya in Silchar and online.",
       },
       { property: "og:title", content: "Shreenatika — Indian Classical Dance Academy" },
       {
@@ -137,7 +138,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="antialiased selection:bg-rose-gold/30 selection:text-primary">
+      <body className="antialiased selection:bg-blush selection:text-primary">
         {children}
         <Scripts />
       </body>
@@ -156,6 +157,7 @@ function RootComponent() {
           <Outlet />
         </div>
         <Footer />
+        <BackToTop />
         <Toaster />
       </div>
     </QueryClientProvider>
