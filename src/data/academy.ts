@@ -86,7 +86,7 @@ export const academyData = {
         "Originating from the northeastern state of Manipur, Manipuri is defined by soft, undulating movement, delicate hand gestures, and a deeply devotional character. It captures effortless fluid poise without harsh body angles.",
       keywords: ["GRACE", "DEVOTION", "FLOW"],
       img: formManipuri,
-      alt: "Manipuri dancer in traditional costume caught in fluid motion",
+      alt: "Manipuri dancer in a veil and barrel-shaped potloi skirt, swaying in a Raas Leela performance",
       offset: false,
       align: "text-left",
       details: {
@@ -302,7 +302,7 @@ export const academyData = {
       title: "Devotional Manipuri Stance",
       category: "Manipuri",
       img: formManipuri,
-      alt: "Manipuri dancer performing graceful hand posture",
+      alt: "Manipuri dancer in a veil and potloi skirt during a Raas Leela performance",
       aspect: "aspect-square",
     },
     {
@@ -345,16 +345,15 @@ export const academyData = {
   ],
 
   contact: {
-    email: "business@shreenatika@gmail.com",
-    phone: "+91 98300 00000",
-    whatsapp: "+91 98300 00000",
+    email: "shreenatika07@gmail.com",
+    whatsapp: "+91 84739 73078",
     location: "Silchar, Assam, India",
     address: "Shreenatika Arts Academy, Silchar, Assam",
     hours: "Tuesday - Sunday: 9:00 AM - 7:30 PM",
     socials: {
-      instagram: "https://instagram.com/shreenatika_dance",
+      instagram: "https://www.instagram.com/shreenatika_7/",
       facebook: "https://facebook.com/shreenatika.academy",
-      youtube: "https://youtube.com/@shreenatikadance",
+      youtube: "https://www.youtube.com/@Shreenatika033/shorts",
     },
   },
 };

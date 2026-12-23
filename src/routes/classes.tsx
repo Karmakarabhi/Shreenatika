@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, Clock, Users, Calendar, CheckCircle2, ChevronDown } from "lucide-react";
+import { EnquireButton, WhatsAppLink } from "@/components/WhatsAppLink";
 import { academyData } from "@/data/academy";
 
 export const Route = createFileRoute("/classes")({
@@ -22,7 +23,7 @@ function ClassesPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             Structured classical dance training engineered with patience, technique, rhythm, and
-            expressive storytelling for all age groups.
+            expressive storytelling for all age groups, in our Silchar studio or online.
           </p>
         </div>
       </section>
@@ -66,12 +67,12 @@ function ClassesPage() {
               </ul>
             </div>
 
-            <Link
-              to="/contact"
-              className="btn-label rounded-sm bg-primary px-6 py-4 text-center text-xs uppercase tracking-wider text-primary-foreground transition-opacity hover:opacity-90 shadow-md"
+            <EnquireButton
+              tone="burgundy"
+              message="Hello Shreenatika, I would like to join a class."
             >
-              Enquire For Cohort Admission
-            </Link>
+              Enquire about admission
+            </EnquireButton>
           </div>
 
           {/* Right Interactive Accordion List */}
@@ -97,7 +98,7 @@ function ClassesPage() {
                       </span>
                       <div>
                         <h3 className="text-xl font-medium text-foreground">{item.title}</h3>
-                        <span className="label-caps text-xs text-rose-gold font-semibold uppercase tracking-wider">
+                        <span className="label-caps text-xs text-primary font-semibold uppercase tracking-wider">
                           {item.level} · {item.ageGroup}
                         </span>
                       </div>
@@ -145,13 +146,12 @@ function ClassesPage() {
                       </div>
 
                       <div className="flex justify-end pt-2">
-                        <Link
-                          to="/contact"
+                        <WhatsAppLink
+                          message={`Hello Shreenatika, I would like to enquire about ${item.title}.`}
                           className="btn-label inline-flex items-center gap-2 text-xs text-primary font-semibold hover:underline"
                         >
                           <span>Enquire for {item.title}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
+                        </WhatsAppLink>
                       </div>
                     </div>
                   )}
@@ -174,12 +174,12 @@ function ClassesPage() {
               learning cohort.
             </p>
           </div>
-          <Link
-            to="/contact"
-            className="btn-label shrink-0 rounded-sm border border-primary-foreground px-8 py-4 text-primary-foreground hover:bg-primary-foreground hover:text-primary transition-colors text-sm font-semibold uppercase tracking-wider"
+          <EnquireButton
+            tone="gold"
+            message="Hello Shreenatika, I would like to schedule a trial session."
           >
-            Schedule Trial Session
-          </Link>
+            Book a trial session
+          </EnquireButton>
         </div>
       </section>
     </main>

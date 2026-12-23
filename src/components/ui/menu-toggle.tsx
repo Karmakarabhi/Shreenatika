@@ -21,8 +21,9 @@ export function MenuToggle({
   return (
     <label className="flex cursor-pointer items-center justify-center">
       <input
-        className="hidden"
+        className="sr-only"
         type="checkbox"
+        aria-label="Menu"
         onChange={() => onOpenChange(!open)}
         checked={open}
       />
