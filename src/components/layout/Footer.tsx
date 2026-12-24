@@ -96,7 +96,7 @@ export function Footer() {
 
           {/* Contact Details */}
           <div className="flex flex-col gap-3 md:col-span-3">
-            <span className="font-serif text-lg text-ivory">Academy Contact</span>
+            <span className="font-serif text-lg text-ivory">Contact</span>
             <p className="text-sm text-ivory/80">{academyData.contact.location}, and online</p>
             <a
               href={`mailto:${academyData.contact.email}`}
@@ -112,7 +112,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-ivory/15 pt-8 text-center sm:flex-row sm:text-left">
           <p className="text-xs text-ivory/60">
-            © {new Date().getFullYear()} Shreenatika Dance Academy. All rights reserved.
+            © {new Date().getFullYear()} Muktashree Sinha, Shreenatika. All rights reserved.
           </p>
           <p className="text-xs text-ivory/60">Made with lots of ❤️ By Neel</p>
         </div>

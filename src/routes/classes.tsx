@@ -23,8 +23,8 @@ function ClassesPage() {
   return (
     <main>
       <PageHeader title="Classes">
-        For children, adults starting out, and dancers preparing for the stage. Learn in our Silchar
-        studio or online.
+        For children, adults starting out, and dancers preparing for the stage. Learn with
+        Muktashree in person in Silchar, or online.
       </PageHeader>
 
       <section className="mx-auto grid max-w-6xl gap-10 px-gutter pb-section md:pb-section-lg lg:grid-cols-12 lg:gap-16">
@@ -71,7 +71,7 @@ function ClassesPage() {
                   ))}
                 </ul>
                 <WhatsAppLink
-                  message={`Hello Shreenatika, I would like to enquire about ${course.title}.`}
+                  message={`Hello Muktashree, I would like to enquire about ${course.title}.`}
                   className="mt-6 py-2 font-medium text-primary underline-offset-8 hover:underline"
                 >
                   Ask about this class
@@ -90,11 +90,11 @@ function ClassesPage() {
           <div>
             <h2 className="display-serif text-[38px] sm:text-[54px]">Not sure where to start?</h2>
             <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-ivory/85">
-              Tell us the student's age and experience. We will suggest a class and share the
-              current timings.
+              Tell Muktashree the student's age and experience. She will suggest a class and share
+              the current timings.
             </p>
           </div>
-          <EnquireButton message="Hello Shreenatika, please help me choose a class and share the timings.">
+          <EnquireButton message="Hello Muktashree, please help me choose a class and share the timings.">
             Ask about timings
           </EnquireButton>
         </div>

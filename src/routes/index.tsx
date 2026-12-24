@@ -17,11 +17,11 @@ const sectionHeading = "display-serif text-[38px] sm:text-[54px]";
 /** Items that sit side by side arrive one after another. */
 const stagger = (i: number) => ({ "--reveal-delay": `${i * 120}ms` }) as CSSProperties;
 
-/** One quality for each dance form the academy teaches, before the headline settles. */
+/** One quality for each dance form Muktashree teaches, before the headline settles. */
 const passingWords = ["grace.", "rhythm.", "poetry."];
 
 function Index() {
-  const { founder, forms, timeline, gallery } = academyData;
+  const { founder, forms, gallery } = academyData;
   useScrollReveal();
 
   return (
@@ -85,7 +85,7 @@ function Index() {
         <div className="h-3 bg-zari" />
       </div>
 
-      {/* Founder */}
+      {/* Artist */}
       <section id="artist" className="mx-auto max-w-6xl px-gutter py-section md:py-section-lg">
         <div className="grid items-center gap-10 md:grid-cols-12 md:gap-16">
           <div data-reveal="photo" className="overflow-hidden md:col-span-7">
@@ -163,26 +163,6 @@ function Index() {
             </div>
           ))}
         </div>
-      </section>
-
-      {/* Journey */}
-      <section id="journey" className="mx-auto max-w-6xl px-gutter pb-section md:pb-section-lg">
-        <h2 data-reveal="text" className={`${sectionHeading} text-primary`}>
-          The journey so far
-        </h2>
-        <ol className="mt-8 grid gap-5 md:mt-14 md:grid-cols-5 md:gap-8">
-          {timeline.map((entry, i) => (
-            <li
-              key={entry.year}
-              data-reveal="text"
-              style={stagger(i)}
-              className="grid grid-cols-[5rem_1fr] items-baseline border-t border-primary pt-4 md:block"
-            >
-              <h3 className="text-[32px] leading-none text-primary">{entry.year}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground md:mt-3">{entry.text}</p>
-            </li>
-          ))}
-        </ol>
       </section>
     </main>
   );

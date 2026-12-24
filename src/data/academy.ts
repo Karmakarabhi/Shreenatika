@@ -50,11 +50,11 @@ export const academyData = {
   brand: {
     name: "Shreenatika",
     founderName: "Muktashree Sinha",
-    founderTitle: "Founder & Artistic Director",
+    founderTitle: "Classical dancer, choreographer and teacher",
     tagline: "The language of movement.",
     subheading: "Classical dance, reimagined through contemporary artistic expression.",
     positioning:
-      "Shreenatika is a contemporary expression of India's classical dance heritage, shaped by tradition, discipline, and artistic storytelling.",
+      "Shreenatika is the classical dance work of Muktashree Sinha, who teaches in person in Silchar and online.",
     principle: "Traditional soul, contemporary presentation.",
     logo: logo,
     disciplines: ["Manipuri", "Bharatanatyam", "Rabindra Nritya"],
@@ -62,7 +62,7 @@ export const academyData = {
 
   founder: {
     name: "Muktashree Sinha",
-    role: "Founder & Artistic Director",
+    role: "Classical dancer, choreographer and teacher",
     quote:
       "Dance is not only a form of movement. It is a way of remembering, feeling, and telling a story.",
     bio: [
@@ -71,7 +71,7 @@ export const academyData = {
       "Through Shreenatika, she nurtures students not just in physical technique, but in body awareness, musicality, emotional expression (Abhinaya), and artistic confidence.",
     ],
     img: founder,
-    alt: "Portrait of Muktashree Sinha, Founder of Shreenatika",
+    alt: "Portrait of Muktashree Sinha in dance costume, one arm raised",
   },
 
   forms: [
@@ -227,37 +227,13 @@ export const academyData = {
       level: "Specialized",
       ageGroup: "All Levels",
       description:
-        "Masterclasses focusing on specific Tagore dance-dramas, guest guru workshops, and production rehearsals for stage showcases.",
+        "Focused sessions on specific Tagore dance-dramas, and rehearsals for stage performances.",
       topics: [
         "Stage performance practice & rehearsal suites",
-        "Guest artist lecture-demonstrations",
         "Costume fitting, makeup, and stage readiness",
       ],
     },
   ] as ClassOffering[],
-
-  timeline: [
-    {
-      year: "2017",
-      text: "Began formal classical dance training under renowned Gurus in Silchar.",
-    },
-    {
-      year: "2018",
-      text: "First solo classical performance, marking the transition from student to performing artist.",
-    },
-    {
-      year: "2023",
-      text: "Founded Shreenatika as an artistic series dedicated to preserving traditional Indian dance forms.",
-    },
-    {
-      year: "2024",
-      text: "Expanded into a full academy, synthesizing Manipuri, Bharatanatyam, and Rabindra Nritya.",
-    },
-    {
-      year: "2026",
-      text: "Establishment of the contemporary academy studio space and student recital series.",
-    },
-  ],
 
   gallery: [
     {
@@ -341,7 +317,7 @@ export const academyData = {
     email: "shreenatika07@gmail.com",
     whatsapp: "+91 84739 73078",
     location: "Silchar, Assam, India",
-    address: "Shreenatika Arts Academy, Silchar, Assam",
+    address: "Silchar, Assam",
     socials: {
       instagram: "https://www.instagram.com/shreenatika_7/",
       youtube: "https://www.youtube.com/@Shreenatika033/shorts",

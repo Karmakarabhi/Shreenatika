@@ -19,8 +19,8 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
-  // The home hero and the gallery are black, and the bar sits directly on them
-  const onStage = location.pathname === "/" || location.pathname === "/gallery";
+  // The home hero is black, and the bar sits directly on it
+  const onStage = location.pathname === "/";
   const onDark = onStage || menuOpen;
 
   // Close menu on route change

@@ -30,7 +30,7 @@ function ContactPage() {
     const note = String(data.get("message")).trim();
     const link = whatsappLink(
       [
-        "Hello Shreenatika, I would like to enquire about classes.",
+        "Hello Muktashree, I would like to enquire about classes.",
         "",
         `Name: ${String(data.get("name")).trim()}`,
         `Dance form: ${data.get("discipline")}`,
@@ -52,7 +52,8 @@ function ContactPage() {
             Begin your journey
           </h1>
           <p className="mt-6 max-w-[40ch] text-lg leading-relaxed">
-            Tell us what you would like to learn. Your enquiry goes straight to our WhatsApp.
+            Tell Muktashree what you would like to learn. Your enquiry goes straight to her
+            WhatsApp.
           </p>
           <EnquireButton tone="burgundy" className="mt-8">
             Chat on WhatsApp
@@ -67,7 +68,7 @@ function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-muted-foreground">Studio, by appointment</dt>
+              <dt className="text-sm text-muted-foreground">In person, by appointment</dt>
               <dd className="mt-1">{contact.address}</dd>
             </div>
           </dl>
@@ -105,7 +106,7 @@ function ContactPage() {
           <ChoiceField
             legend="Where would you like to learn?"
             name="mode"
-            options={["In the studio", "Online"]}
+            options={["In person", "Online"]}
           />
           <ChoiceField
             legend="Experience"
@@ -138,8 +139,8 @@ function ContactPage() {
           <div aria-live="polite">
             {sentLink && (
               <p className="bg-blush p-5 leading-relaxed text-burgundy">
-                Your message is ready in WhatsApp. Press send there to reach us. If WhatsApp did not
-                open,{" "}
+                Your message is ready in WhatsApp. Press send there to reach Muktashree. If WhatsApp
+                did not open,{" "}
                 <a href={sentLink} target="_blank" rel="noreferrer" className="text-link">
                   open it here
                 </a>

@@ -120,7 +120,7 @@ export async function generateOgImage({
                 {
                   type: "span",
                   props: {
-                    children: "Classical Dance Academy",
+                    children: "Muktashree Sinha",
                     style: {
                       fontFamily: "sans-serif",
                       fontSize: 14,

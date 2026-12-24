@@ -15,7 +15,7 @@ function DanceFormsPage() {
   return (
     <main>
       <PageHeader title="Dance forms">
-        Three traditions, each with its own way of moving. Start with one, in our Silchar studio or
+        Three traditions, each with its own way of moving. Start with one, in person in Silchar or
         online.
       </PageHeader>
 
@@ -65,7 +65,7 @@ function DanceFormsPage() {
 
                 <EnquireButton
                   tone={onBurgundy ? "gold" : "burgundy"}
-                  message={`Hello Shreenatika, I would like to learn ${form.name}.`}
+                  message={`Hello Muktashree, I would like to learn ${form.name}.`}
                   className="mt-8"
                 >
                   Ask about {form.name}

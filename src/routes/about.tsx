@@ -8,7 +8,7 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
-  const { founder, timeline } = academyData;
+  const { founder } = academyData;
   useScrollReveal();
 
   return (
@@ -41,26 +41,6 @@ function AboutPage() {
         </blockquote>
       </section>
 
-      <section className="mx-auto max-w-6xl px-gutter py-section md:py-section-lg">
-        <h2 data-reveal="text" className="display-serif text-[38px] text-primary sm:text-[54px]">
-          The journey so far
-        </h2>
-        <ol className="mt-8 md:mt-14">
-          {timeline.map((entry) => (
-            <li
-              key={entry.year}
-              data-reveal="text"
-              className="grid gap-2 border-t border-primary/30 py-6 md:grid-cols-12 md:items-baseline md:gap-16 md:py-8"
-            >
-              <h3 className="text-[40px] leading-none text-primary md:col-span-5 md:text-[64px]">
-                {entry.year}
-              </h3>
-              <p className="max-w-[48ch] leading-relaxed md:col-span-7 md:text-lg">{entry.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <section className="bg-secondary/40 py-section">
         <div
           data-reveal="text"
@@ -72,7 +52,7 @@ function AboutPage() {
           <div className="flex flex-wrap items-center gap-x-8 gap-y-6">
             <EnquireButton
               tone="burgundy"
-              message="Hello Shreenatika, I would like to learn dance with Muktashree."
+              message="Hello Muktashree, I would like to learn dance with you."
             />
             <Link to="/classes" className="text-link text-primary">
               See the classes

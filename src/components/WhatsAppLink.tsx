@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { whatsappLink } from "@/lib/whatsapp";
 
-const defaultMessage = "Hello Shreenatika, I would like to know more about your classes.";
+const defaultMessage = "Hello Muktashree, I would like to know more about your classes.";
 
 export function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -12,7 +12,7 @@ export function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-/** Opens a WhatsApp chat with the academy. Without children it is just the logo. */
+/** Opens a WhatsApp chat with Muktashree. Without children it is just the logo. */
 export function WhatsAppLink({
   message = defaultMessage,
   className,

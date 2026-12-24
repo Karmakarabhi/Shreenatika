@@ -19,7 +19,8 @@ import { Toaster } from "../components/ui/sonner";
 
 /** Apps that show link previews only accept a full address for the picture. */
 const previewImage = "https://shreenatika.vercel.app/link-preview.jpg";
-const previewImageAlt = "Shreenatika, with a classical dancer in white and gold on a black stage";
+const previewImageAlt =
+  "Shreenatika by Muktashree Sinha, with a classical dancer in white and gold on a black stage";
 
 function NotFoundComponent() {
   return (
@@ -48,7 +49,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         This page did not load
       </h1>
       <p className="mt-6 max-w-[40ch] text-lg leading-relaxed">
-        Something went wrong on our side. Try again, or go back to the home page.
+        Something went wrong. Try again, or go back to the home page.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-8">
         <button
@@ -74,16 +75,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Shreenatika — Indian Classical Dance Academy" },
+      { title: "Shreenatika | Muktashree Sinha, classical dancer and teacher" },
       {
         name: "description",
         content:
-          "Shreenatika is an Indian classical dance academy led by Muktashree Sinha, teaching Manipuri, Bharatanatyam and Rabindra Nritya in Silchar and online.",
+          "Muktashree Sinha is an Indian classical dancer and teacher. Learn Manipuri, Bharatanatyam and Rabindra Nritya with her, in person in Silchar or online.",
       },
-      { property: "og:title", content: "Shreenatika — Indian Classical Dance Academy" },
+      {
+        property: "og:title",
+        content: "Shreenatika | Muktashree Sinha, classical dancer and teacher",
+      },
       {
         property: "og:description",
-        content: "Classical dance, reimagined through contemporary artistic expression.",
+        content:
+          "Learn Manipuri, Bharatanatyam and Rabindra Nritya with Muktashree Sinha, in Silchar or online.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: previewImage },
@@ -92,10 +97,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: previewImageAlt },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Shreenatika — Indian Classical Dance Academy" },
+      {
+        name: "twitter:title",
+        content: "Shreenatika | Muktashree Sinha, classical dancer and teacher",
+      },
       {
         name: "twitter:description",
-        content: "Classical dance, reimagined through contemporary artistic expression.",
+        content:
+          "Learn Manipuri, Bharatanatyam and Rabindra Nritya with Muktashree Sinha, in Silchar or online.",
       },
       { name: "twitter:image", content: previewImage },
     ],

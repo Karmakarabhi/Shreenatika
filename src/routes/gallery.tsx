@@ -24,8 +24,8 @@ function GalleryPage() {
     setOpenIndex((i) => (i === null ? null : (i + by + gallery.length) % gallery.length));
 
   return (
-    <main className="bg-stage text-ivory">
-      <PageHeader title="Gallery" className="text-ivory">
+    <main>
+      <PageHeader title="Gallery">
         The stage, the costume, and the look that tells the story.
       </PageHeader>
 
@@ -47,7 +47,7 @@ function GalleryPage() {
                   openedFrom.current = e.currentTarget;
                   setOpenIndex(i);
                 }}
-                className="block w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zari-light"
+                className="block w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
                 <img
                   src={item.img}
