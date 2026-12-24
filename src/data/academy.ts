@@ -32,10 +32,8 @@ export interface ClassOffering {
   title: string;
   level: string;
   ageGroup: string;
-  duration: string;
   description: string;
   topics: string[];
-  schedule: string;
 }
 
 export interface GalleryItem {
@@ -44,7 +42,8 @@ export interface GalleryItem {
   category: "Manipuri" | "Bharatanatyam" | "Rabindra" | "Stage" | "Mudras";
   img: string;
   alt: string;
-  aspect?: string;
+  width: number;
+  height: number;
 }
 
 export const academyData = {
@@ -110,7 +109,7 @@ export const academyData = {
         "One of India's oldest classical dance traditions from Tamil Nadu, Bharatanatyam is celebrated for crisp geometrical lines, dynamic footwork (Adavus), and elaborate mudras for expressive storytelling.",
       keywords: ["RHYTHM", "GEOMETRY", "EXPRESSION"],
       img: formBharatanatyam,
-      alt: "Close-up of a Bharatanatyam dancer's hands performing a Mudra",
+      alt: "Bharatanatyam dancer in red and gold silk, holding a deep araimandi stance",
       offset: true,
       align: "text-right",
       details: {
@@ -159,7 +158,6 @@ export const academyData = {
       title: "Foundation Training",
       level: "Beginner",
       ageGroup: "Ages 6+ & Adults",
-      duration: "1 Year Program",
       description:
         "Introduces core body posture, balance, fundamental rhythm patterns (Tala), basic feet placement, and foundational mudras.",
       topics: [
@@ -168,14 +166,12 @@ export const academyData = {
         "Rhythm understanding (Tala & Laya counting)",
         "Introductory dance compositions",
       ],
-      schedule: "Saturdays & Sundays | 9:00 AM - 10:30 AM",
     },
     {
       id: "repertoire",
       title: "Repertoire & Technique",
       level: "Intermediate",
       ageGroup: "Continuing Students",
-      duration: "2 Year Program",
       description:
         "Builds speed, stamina, intricate footwork patterns, speed variations, and narrative storytelling (Abhinaya).",
       topics: [
@@ -184,14 +180,12 @@ export const academyData = {
         "Expressions for songs (Abhinaya basics)",
         "Full item choreography execution",
       ],
-      schedule: "Wednesdays & Fridays | 5:00 PM - 7:00 PM",
     },
     {
       id: "expression",
       title: "Artistic Expression",
       level: "Advanced",
       ageGroup: "Advanced Dancers",
-      duration: "Ongoing Practice",
       description:
         "Mastery over solo stage performance, complex compositions, improvisation (Manodharma), and stage presence.",
       topics: [
@@ -200,14 +194,12 @@ export const academyData = {
         "Stagecraft, light alignment, and costume aesthetic",
         "Choreographic exploration & ensemble leadership",
       ],
-      schedule: "Tuesdays & Thursdays | 6:00 PM - 8:30 PM",
     },
     {
       id: "children",
       title: "Children's Creative Movement",
       level: "Junior",
       ageGroup: "Ages 5 - 10",
-      duration: "Weekly Batches",
       description:
         "A playful, structured introduction to Indian classical rhythm, storytelling, grace, and body posture.",
       topics: [
@@ -215,14 +207,12 @@ export const academyData = {
         "Rhythm games and musical appreciation",
         "Basic stamina, posture, and coordination",
       ],
-      schedule: "Saturdays | 4:00 PM - 5:30 PM",
     },
     {
       id: "adults",
       title: "Adult Classical Beginners",
       level: "Open Level",
       ageGroup: "Adults (18+)",
-      duration: "Flexible Batches",
       description:
         "Designed for adults discovering classical dance for the first time or returning after a hiatus. Focus on posture, fitness, and artistic immersion.",
       topics: [
@@ -230,14 +220,12 @@ export const academyData = {
         "Classical stance and stress-relieving movement",
         "Short graceful choreography pieces",
       ],
-      schedule: "Sundays | 11:00 AM - 12:30 PM",
     },
     {
       id: "workshops",
       title: "Workshops & Performance Preparation",
       level: "Specialized",
       ageGroup: "All Levels",
-      duration: "Intensive Sessions",
       description:
         "Masterclasses focusing on specific Tagore dance-dramas, guest guru workshops, and production rehearsals for stage showcases.",
       topics: [
@@ -245,7 +233,6 @@ export const academyData = {
         "Guest artist lecture-demonstrations",
         "Costume fitting, makeup, and stage readiness",
       ],
-      schedule: "Monthly Intensives | Announced per season",
     },
   ] as ClassOffering[],
 
@@ -275,51 +262,57 @@ export const academyData = {
   gallery: [
     {
       id: "g1",
-      title: "Ensemble Performance in Motion",
+      title: "Ensemble on stage",
       category: "Stage",
       img: galleryGroup,
+      width: 1280,
+      height: 720,
       alt: "Group of classical dancers in silhouette against a warm stage backdrop",
-      aspect: "col-span-2 aspect-video",
     },
     {
       id: "g2",
-      title: "Expressions of Abhinaya",
+      title: "Abhinaya, the art of expression",
       category: "Mudras",
       img: galleryFace,
+      width: 1024,
+      height: 1024,
       alt: "Close-up portrait of dancer depicting emotive facial expression",
-      aspect: "aspect-square",
     },
     {
       id: "g3",
-      title: "Flowing Drapes & Rhythm",
+      title: "In full flight",
       category: "Manipuri",
       img: gallerySilk,
-      alt: "Flowing red and gold silk drapery in mid-air motion",
-      aspect: "aspect-[3/4]",
+      width: 900,
+      height: 1200,
+      alt: "Dancer in flowing red silk, one arm raised, seen from behind",
     },
     {
       id: "g4",
-      title: "Devotional Manipuri Stance",
+      title: "Manipuri Raas Leela",
       category: "Manipuri",
       img: formManipuri,
+      width: 960,
+      height: 1280,
       alt: "Manipuri dancer in a veil and potloi skirt during a Raas Leela performance",
-      aspect: "aspect-square",
     },
     {
       id: "g5",
-      title: "Geometrical Mudra Precision",
+      title: "Bharatanatyam",
       category: "Bharatanatyam",
       img: formBharatanatyam,
-      alt: "Bharatanatyam hand gesture mudra detail",
-      aspect: "aspect-[4/3]",
+      width: 1159,
+      height: 1358,
+      alt: "Bharatanatyam dancer in red and gold silk, one palm raised in a mudra",
     },
     {
       id: "g6",
-      title: "Tagorean Lyricism in Motion",
+      title: "Rabindra Nritya",
       category: "Rabindra",
       img: formRabindra,
+      width: 1199,
+      height: 1312,
       alt: "Dancer in red bordered saree performing Rabindra dance",
-      aspect: "aspect-square",
     },
   ] as GalleryItem[],
 
@@ -349,10 +342,8 @@ export const academyData = {
     whatsapp: "+91 84739 73078",
     location: "Silchar, Assam, India",
     address: "Shreenatika Arts Academy, Silchar, Assam",
-    hours: "Tuesday - Sunday: 9:00 AM - 7:30 PM",
     socials: {
       instagram: "https://www.instagram.com/shreenatika_7/",
-      facebook: "https://facebook.com/shreenatika.academy",
       youtube: "https://www.youtube.com/@Shreenatika033/shorts",
     },
   },

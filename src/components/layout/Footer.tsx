@@ -45,13 +45,13 @@ export function Footer() {
                 to="/classes"
                 className="text-sm text-ivory/80 hover:text-ivory hover:underline transition-colors"
               >
-                The Academy
+                Classes
               </Link>
               <Link
                 to="/gallery"
                 className="text-sm text-ivory/80 hover:text-ivory hover:underline transition-colors"
               >
-                In Motion Gallery
+                Gallery
               </Link>
               <Link
                 to="/contact"

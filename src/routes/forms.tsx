@@ -1,7 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles, Feather, Compass, Layers } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { PageHeader } from "@/components/PageHeader";
 import { EnquireButton } from "@/components/WhatsAppLink";
 import { academyData } from "@/data/academy";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 export const Route = createFileRoute("/forms")({
   component: DanceFormsPage,
@@ -9,139 +10,71 @@ export const Route = createFileRoute("/forms")({
 
 function DanceFormsPage() {
   const { forms } = academyData;
+  useScrollReveal();
 
   return (
-    <main className="pt-20">
-      {/* HERO HEADER */}
-      <section className="relative w-full bg-secondary/30 py-20 px-gutter border-b border-border">
-        <div className="mx-auto max-w-6xl">
-          <span className="label-caps text-primary tracking-widest uppercase">
-            Classical Traditions
-          </span>
-          <h1 className="display-serif mt-3 text-4xl sm:text-6xl text-primary font-normal">
-            Forms of Expression
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-            Three distinctive classical Indian dance traditions taught under one unified artistic
-            vision at Shreenatika.
-          </p>
-        </div>
-      </section>
+    <main>
+      <PageHeader title="Dance forms">
+        Three traditions, each with its own way of moving. Start with one, in our Silchar studio or
+        online.
+      </PageHeader>
 
-      {/* DISCIPLINE CHAPTERS */}
-      <section className="mx-auto max-w-6xl px-gutter py-section md:py-section-lg">
-        <div className="flex flex-col gap-24">
-          {forms.map((form) => (
-            <article
-              key={form.id}
-              id={form.id}
-              className="grid gap-10 lg:grid-cols-12 lg:gap-16 items-center scroll-mt-10"
-            >
-              {/* Form Visual Image */}
-              <div className={`lg:col-span-5 ${form.offset ? "lg:order-2" : "lg:order-1"}`}>
-                <div className="relative overflow-hidden rounded-sm border border-rose-gold/30 shadow-xl group">
-                  <img
-                    src={form.img}
-                    alt={form.alt}
-                    className="aspect-[3/4] max-h-[520px] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 left-4 bg-primary text-ivory px-4 py-1 font-serif text-xl border border-rose-gold/30 backdrop-blur-md rounded-sm">
-                    {form.n}
-                  </div>
-                  <div className="absolute bottom-4 right-4 bg-background/85 backdrop-blur-md px-4 py-2 text-xs font-semibold text-primary uppercase tracking-widest rounded-sm">
-                    {form.name}
-                  </div>
-                </div>
-              </div>
-
-              {/* Form Content & Details */}
-              <div
-                className={`lg:col-span-7 ${form.offset ? "lg:order-1" : "lg:order-2"} flex flex-col gap-6`}
-              >
-                <div>
-                  <span className="label-caps text-primary font-semibold uppercase tracking-widest">
-                    {form.tagline}
-                  </span>
-                  <h2 className="display-serif text-3xl sm:text-5xl text-primary mt-1">
-                    {form.name}
-                  </h2>
-                </div>
-
-                <p className="font-serif italic text-2xl text-foreground/90 border-l-2 border-primary pl-4">
-                  “{form.line}”
-                </p>
-
-                <p className="text-muted-foreground leading-relaxed text-sm">{form.description}</p>
-
-                <div className="bg-card rounded border border-border p-6 space-y-4">
-                  <h4 className="font-serif text-lg text-foreground flex items-center gap-2">
-                    <Feather className="h-4 w-4 text-primary" />
-                    <span>Heritage & Characteristics</span>
-                  </h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {form.details.history}
-                  </p>
-                  <div className="border-t border-border/60 pt-3 space-y-2">
-                    <span className="text-xs font-semibold text-primary uppercase tracking-wider">
-                      Key Elements
-                    </span>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-muted-foreground">
-                      {form.details.characteristics.map((char, i) => (
-                        <li key={i} className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                          <span>{char}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-3">
-                  {form.keywords.map((kw) => (
-                    <span
-                      key={kw}
-                      className="rounded-full border border-border bg-secondary/50 px-4 py-1 text-xs uppercase tracking-widest text-foreground font-medium"
-                    >
-                      {kw}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="pt-2">
-                  <Link
-                    to="/classes"
-                    className="btn-label inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-xs uppercase tracking-wider text-primary-foreground hover:opacity-90 transition-opacity"
-                  >
-                    <span>Learn {form.name} at Shreenatika</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* SYNTHESIS & CALLOUT */}
-      <section className="bg-primary py-20 px-gutter text-ivory text-center">
-        <div className="mx-auto max-w-3xl flex flex-col items-center gap-6">
-          <Sparkles className="h-8 w-8 text-ivory" />
-          <h2 className="display-serif text-3xl sm:text-4xl text-ivory">
-            Harmonious Synthesis of Indian Classical Heritage
-          </h2>
-          <p className="text-ivory/80 text-base leading-relaxed">
-            At Shreenatika, students develop versatility across graceful fluid movements (Manipuri),
-            crisp mathematical geometry (Bharatanatyam), and poetic Tagorean lyricism (Rabindra
-            Nritya).
-          </p>
-          <EnquireButton
-            tone="gold"
-            message="Hello Shreenatika, I would like to know more about the dance forms you teach."
+      {forms.map((form, i) => {
+        // The middle form sits on burgundy, with its photo on the other side
+        const onBurgundy = i % 2 === 1;
+        const heading = onBurgundy ? "text-ivory" : "text-primary";
+        return (
+          <section
+            key={form.id}
+            id={form.id}
+            className={`py-section md:py-section-lg ${
+              onBurgundy ? "bg-primary text-ivory" : i === 0 ? "bg-secondary/40" : ""
+            }`}
           >
-            Ask about the dance forms
-          </EnquireButton>
-        </div>
-      </section>
+            <div className="mx-auto grid max-w-6xl items-center gap-10 px-gutter md:grid-cols-2 md:gap-16">
+              <div
+                data-reveal="photo"
+                className={`overflow-hidden ${onBurgundy ? "md:order-last" : ""}`}
+              >
+                <img
+                  src={form.img}
+                  alt={form.alt}
+                  loading="lazy"
+                  className="aspect-[6/7] w-full object-cover"
+                />
+              </div>
+
+              <div data-reveal="text">
+                <h2 className={`display-serif text-[44px] sm:text-[64px] ${heading}`}>
+                  {form.name}
+                </h2>
+                <p className="mt-5 text-lg leading-relaxed">{form.description}</p>
+                <p className="mt-4 leading-relaxed opacity-80">{form.details.history}</p>
+
+                <h3 className={`mt-10 text-2xl ${heading}`}>What to look for</h3>
+                <ul className="mt-3">
+                  {form.details.characteristics.map((item) => (
+                    <li
+                      key={item}
+                      className={`border-t py-3 leading-relaxed ${onBurgundy ? "border-ivory/25" : "border-primary/25"}`}
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+
+                <EnquireButton
+                  tone={onBurgundy ? "gold" : "burgundy"}
+                  message={`Hello Shreenatika, I would like to learn ${form.name}.`}
+                  className="mt-8"
+                >
+                  Ask about {form.name}
+                </EnquireButton>
+              </div>
+            </div>
+          </section>
+        );
+      })}
     </main>
   );
 }

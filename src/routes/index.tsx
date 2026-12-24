@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroDancer from "@/assets/hero-dancer.jpg";
-import { ClassRow } from "@/components/ClassRow";
 import { academyData } from "@/data/academy";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { EnquireButton } from "@/components/WhatsAppLink";
@@ -22,7 +21,7 @@ const stagger = (i: number) => ({ "--reveal-delay": `${i * 120}ms` }) as CSSProp
 const passingWords = ["grace.", "rhythm.", "poetry."];
 
 function Index() {
-  const { founder, forms, curriculum, timeline, gallery } = academyData;
+  const { founder, forms, timeline, gallery } = academyData;
   useScrollReveal();
 
   return (
@@ -32,7 +31,7 @@ function Index() {
         <div className="absolute inset-x-0 top-0 h-[66svh] lg:inset-x-auto lg:right-[max(0px,calc(50vw-40rem))] lg:h-full lg:aspect-[896/1200]">
           <img
             src={heroDancer}
-            alt="Mohiniyattam dancer in a white and gold costume, one hand raised above her head in a mudra"
+            alt="Classical dancer in a white and gold costume, one hand raised above her head in a mudra"
             width={896}
             height={1200}
             fetchPriority="high"
@@ -141,35 +140,6 @@ function Index() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Classes */}
-      <section
-        id="curriculum"
-        className="bg-primary py-section text-primary-foreground md:py-section-lg"
-      >
-        <div className="mx-auto max-w-6xl px-gutter">
-          <div data-reveal="text">
-            <h2 className={sectionHeading}>Classes for every stage</h2>
-            <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-ivory/85">
-              In our Silchar studio or online. Choose a class to ask about it on WhatsApp.
-            </p>
-          </div>
-          <ul className="mt-8 md:mt-12">
-            {curriculum.map((course) => (
-              <li
-                key={course.id}
-                data-reveal="text"
-                className="border-t border-ivory/20 last:border-b"
-              >
-                <ClassRow course={course} />
-              </li>
-            ))}
-          </ul>
-          <Link to="/classes" className="button-outline mt-10 w-full sm:w-auto">
-            See what each class covers
-          </Link>
         </div>
       </section>
 
