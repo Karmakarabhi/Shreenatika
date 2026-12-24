@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroDancer from "@/assets/hero-dancer.jpg";
-import { ClassRow } from "@/components/ClassRow";
 import { academyData } from "@/data/academy";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { EnquireButton } from "@/components/WhatsAppLink";
@@ -18,11 +17,11 @@ const sectionHeading = "display-serif text-[38px] sm:text-[54px]";
 /** Items that sit side by side arrive one after another. */
 const stagger = (i: number) => ({ "--reveal-delay": `${i * 120}ms` }) as CSSProperties;
 
-/** One quality for each dance form the academy teaches, before the headline settles. */
+/** One quality for each dance form Muktashree teaches, before the headline settles. */
 const passingWords = ["grace.", "rhythm.", "poetry."];
 
 function Index() {
-  const { founder, forms, curriculum, timeline, gallery } = academyData;
+  const { founder, forms, gallery } = academyData;
   useScrollReveal();
 
   return (
@@ -32,7 +31,7 @@ function Index() {
         <div className="absolute inset-x-0 top-0 h-[66svh] lg:inset-x-auto lg:right-[max(0px,calc(50vw-40rem))] lg:h-full lg:aspect-[896/1200]">
           <img
             src={heroDancer}
-            alt="Mohiniyattam dancer in a white and gold costume, one hand raised above her head in a mudra"
+            alt="Classical dancer in a white and gold costume, one hand raised above her head in a mudra"
             width={896}
             height={1200}
             fetchPriority="high"
@@ -86,7 +85,7 @@ function Index() {
         <div className="h-3 bg-zari" />
       </div>
 
-      {/* Founder */}
+      {/* Artist */}
       <section id="artist" className="mx-auto max-w-6xl px-gutter py-section md:py-section-lg">
         <div className="grid items-center gap-10 md:grid-cols-12 md:gap-16">
           <div data-reveal="photo" className="overflow-hidden md:col-span-7">
@@ -144,35 +143,6 @@ function Index() {
         </div>
       </section>
 
-      {/* Classes */}
-      <section
-        id="curriculum"
-        className="bg-primary py-section text-primary-foreground md:py-section-lg"
-      >
-        <div className="mx-auto max-w-6xl px-gutter">
-          <div data-reveal="text">
-            <h2 className={sectionHeading}>Classes for every stage</h2>
-            <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-ivory/85">
-              In our Silchar studio or online. Choose a class to ask about it on WhatsApp.
-            </p>
-          </div>
-          <ul className="mt-8 md:mt-12">
-            {curriculum.map((course) => (
-              <li
-                key={course.id}
-                data-reveal="text"
-                className="border-t border-ivory/20 last:border-b"
-              >
-                <ClassRow course={course} />
-              </li>
-            ))}
-          </ul>
-          <Link to="/classes" className="button-outline mt-10 w-full sm:w-auto">
-            See what each class covers
-          </Link>
-        </div>
-      </section>
-
       {/* Gallery */}
       <section id="gallery" className="mx-auto max-w-6xl px-gutter py-section md:py-section-lg">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
@@ -193,26 +163,6 @@ function Index() {
             </div>
           ))}
         </div>
-      </section>
-
-      {/* Journey */}
-      <section id="journey" className="mx-auto max-w-6xl px-gutter pb-section md:pb-section-lg">
-        <h2 data-reveal="text" className={`${sectionHeading} text-primary`}>
-          The journey so far
-        </h2>
-        <ol className="mt-8 grid gap-5 md:mt-14 md:grid-cols-5 md:gap-8">
-          {timeline.map((entry, i) => (
-            <li
-              key={entry.year}
-              data-reveal="text"
-              style={stagger(i)}
-              className="grid grid-cols-[5rem_1fr] items-baseline border-t border-primary pt-4 md:block"
-            >
-              <h3 className="text-[32px] leading-none text-primary">{entry.year}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground md:mt-3">{entry.text}</p>
-            </li>
-          ))}
-        </ol>
       </section>
     </main>
   );

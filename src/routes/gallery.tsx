@@ -1,137 +1,119 @@
+import * as Dialog from "@radix-ui/react-dialog";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { X, ZoomIn, Eye, Sparkles } from "lucide-react";
-import { academyData, GalleryItem } from "@/data/academy";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { PageHeader } from "@/components/PageHeader";
+import { academyData } from "@/data/academy";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 export const Route = createFileRoute("/gallery")({
   component: GalleryPage,
 });
 
-const categories = ["All", "Manipuri", "Bharatanatyam", "Rabindra", "Stage", "Mudras"] as const;
+const controlClass =
+  "flex size-12 items-center justify-center rounded-full transition-colors hover:bg-ivory hover:text-stage focus-visible:outline-2 focus-visible:outline-ivory";
 
 function GalleryPage() {
   const { gallery } = academyData;
-  const [activeCategory, setActiveCategory] = useState<string>("All");
-  const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const openedFrom = useRef<HTMLButtonElement | null>(null);
+  const photo = openIndex === null ? null : gallery[openIndex];
+  useScrollReveal();
 
-  const filteredItems =
-    activeCategory === "All" ? gallery : gallery.filter((item) => item.category === activeCategory);
+  const step = (by: number) =>
+    setOpenIndex((i) => (i === null ? null : (i + by + gallery.length) % gallery.length));
 
   return (
-    <main className="pt-20">
-      {/* HERO HEADER */}
-      <section className="relative w-full bg-secondary/30 py-20 px-gutter border-b border-border">
-        <div className="mx-auto max-w-6xl">
-          <span className="label-caps text-primary tracking-widest uppercase">
-            Visual Storytelling
-          </span>
-          <h1 className="display-serif mt-3 text-4xl sm:text-6xl text-primary font-normal">
-            In Motion Gallery
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-            Moments of posture, mudras, stagecraft, and expressive emotion captured across
-            rehearsals and performances.
-          </p>
-        </div>
-      </section>
+    <main>
+      <PageHeader title="Gallery">
+        The stage, the costume, and the look that tells the story.
+      </PageHeader>
 
-      {/* FILTERABLE GALLERY GRID */}
-      <section className="mx-auto max-w-6xl px-gutter py-section md:py-section-lg">
-        {/* Category Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider transition-all ${
-                activeCategory === cat
-                  ? "bg-primary text-primary-foreground shadow-md"
-                  : "bg-secondary/60 text-muted-foreground hover:bg-secondary hover:text-foreground"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item) => (
-            <div
+      {/* Rows fill the width at whatever shape the photos are: each grows by its own ratio.
+          Times ten, because a photo alone in a row only fills it when its growth is 1 or more */}
+      <ul className="mx-auto flex max-w-6xl flex-wrap gap-3 px-gutter pb-section [--row:150px] sm:[--row:190px] md:gap-6 md:pb-section-lg lg:[--row:300px]">
+        {gallery.map((item, i) => {
+          const ratio = item.width / item.height;
+          return (
+            <li
               key={item.id}
-              onClick={() => setSelectedImage(item)}
-              className="group relative cursor-pointer overflow-hidden rounded-sm border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              style={{ flex: `${ratio * 10} ${ratio} calc(${ratio} * var(--row))` }}
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+              <button
+                type="button"
+                data-reveal="photo"
+                aria-label={`View photo: ${item.title}`}
+                onClick={(e) => {
+                  openedFrom.current = e.currentTarget;
+                  setOpenIndex(i);
+                }}
+                className="block w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
                 <img
                   src={item.img}
                   alt={item.alt}
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  width={item.width}
+                  height={item.height}
                   loading="lazy"
+                  className="h-auto w-full"
                 />
-                <div className="absolute inset-0 bg-charcoal/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-center justify-center">
-                  <div className="rounded-full bg-background/90 p-3 text-primary shadow-md transform translate-y-2 transition-transform duration-300 group-hover:translate-y-0">
-                    <ZoomIn className="h-6 w-6" />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <Dialog.Root open={photo !== null} onOpenChange={(open) => !open && setOpenIndex(null)}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-stage" />
+          <Dialog.Content
+            aria-describedby={undefined}
+            onCloseAutoFocus={(e) => {
+              e.preventDefault();
+              openedFrom.current?.focus();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft") step(-1);
+              if (e.key === "ArrowRight") step(1);
+            }}
+            className="menu-panel fixed inset-0 z-50 flex flex-col bg-stage text-ivory focus:outline-none"
+          >
+            {photo && (
+              <>
+                <Dialog.Close aria-label="Close" className={`${controlClass} m-3 self-end`}>
+                  <X className="size-6" strokeWidth={1.5} />
+                </Dialog.Close>
+                <img
+                  src={photo.img}
+                  alt={photo.alt}
+                  className="min-h-0 w-full flex-1 object-contain px-3"
+                />
+                <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-gutter py-5">
+                  <Dialog.Title className="text-2xl">{photo.title}</Dialog.Title>
+                  <div className="-mr-3 flex shrink-0">
+                    <button
+                      type="button"
+                      aria-label="Previous photo"
+                      onClick={() => step(-1)}
+                      className={controlClass}
+                    >
+                      <ChevronLeft className="size-6" strokeWidth={1.5} />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next photo"
+                      onClick={() => step(1)}
+                      className={controlClass}
+                    >
+                      <ChevronRight className="size-6" strokeWidth={1.5} />
+                    </button>
                   </div>
                 </div>
-              </div>
-              <div className="p-4 flex items-center justify-between">
-                <div>
-                  <h3 className="font-serif text-base text-foreground font-medium">{item.title}</h3>
-                  <span className="text-[11px] uppercase tracking-wider text-rose-gold font-semibold">
-                    {item.category}
-                  </span>
-                </div>
-                <Eye className="h-4 w-4 text-muted-foreground/60 group-hover:text-primary transition-colors" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* LIGHTBOX MODAL */}
-      {selectedImage && (
-        <div
-          onClick={() => setSelectedImage(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/90 p-4 backdrop-blur-md animate-in fade-in-50 duration-200"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full overflow-hidden rounded-sm bg-background border border-rose-gold/40 shadow-2xl animate-in zoom-in-95 duration-200"
-          >
-            <button
-              onClick={() => setSelectedImage(null)}
-              className="absolute top-4 right-4 z-10 rounded-full bg-charcoal/80 p-2 text-ivory hover:bg-charcoal transition-colors"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            <div className="relative max-h-[75vh] w-full overflow-hidden bg-black flex items-center justify-center">
-              <img
-                src={selectedImage.img}
-                alt={selectedImage.alt}
-                className="max-h-[75vh] w-auto object-contain"
-              />
-            </div>
-
-            <div className="p-6 bg-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-border">
-              <div>
-                <span className="label-caps text-xs text-rose-gold font-semibold uppercase tracking-wider">
-                  {selectedImage.category}
-                </span>
-                <h3 className="display-serif text-2xl text-foreground mt-0.5">
-                  {selectedImage.title}
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1">{selectedImage.alt}</p>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-primary font-serif">
-                <Sparkles className="h-4 w-4" />
-                <span>Shreenatika Archives</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+              </>
+            )}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </main>
   );
 }

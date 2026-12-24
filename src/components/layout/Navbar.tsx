@@ -10,7 +10,7 @@ const navItems = [
   { label: "Home", href: "/" },
   { label: "The Artist", href: "/about" },
   { label: "The Forms", href: "/forms" },
-  { label: "Learn", href: "/classes" },
+  { label: "Classes", href: "/classes" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
@@ -19,7 +19,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
-  // On the home page the bar sits directly on the dark hero
+  // The home hero is black, and the bar sits directly on it
   const onStage = location.pathname === "/";
   const onDark = onStage || menuOpen;
 
@@ -70,7 +70,7 @@ export function Navbar() {
                   key={item.href}
                   to={item.href}
                   className={`text-sm underline-offset-8 hover:underline ${
-                    isActive ? "text-primary underline" : ""
+                    isActive ? `underline ${onStage ? "text-zari-light" : "text-primary"}` : ""
                   }`}
                 >
                   {item.label}
@@ -119,7 +119,7 @@ export function Navbar() {
             <div className="menu-item relative mt-auto pt-10" style={{ animationDelay: "420ms" }}>
               <p className="text-ivory/80">Classes in Silchar and online</p>
               <EnquireButton className="mt-4 w-full" />
-              <SocialLinks className="mt-4 justify-between" />
+              <SocialLinks className="-ml-3 mt-4 gap-2" />
             </div>
           </div>
         </div>

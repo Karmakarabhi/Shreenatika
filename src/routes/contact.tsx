@@ -1,12 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { academyData } from "@/data/academy";
-import { EnquireButton } from "@/components/WhatsAppLink";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { EnquireButton, WhatsAppIcon } from "@/components/WhatsAppLink";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
+
+const undecided = "Not sure yet";
 
 const fieldClass =
   "w-full rounded-sm border border-foreground/30 bg-background px-4 py-3 text-base focus:border-primary focus:outline-2 focus:outline-primary";
@@ -21,7 +30,7 @@ function ContactPage() {
     const note = String(data.get("message")).trim();
     const link = whatsappLink(
       [
-        "Hello Shreenatika, I would like to enquire about classes.",
+        "Hello Muktashree, I would like to enquire about classes.",
         "",
         `Name: ${String(data.get("name")).trim()}`,
         `Dance form: ${data.get("discipline")}`,
@@ -43,7 +52,8 @@ function ContactPage() {
             Begin your journey
           </h1>
           <p className="mt-6 max-w-[40ch] text-lg leading-relaxed">
-            Tell us what you would like to learn. Your enquiry goes straight to our WhatsApp.
+            Tell Muktashree what you would like to learn. Your enquiry goes straight to her
+            WhatsApp.
           </p>
           <EnquireButton tone="burgundy" className="mt-8">
             Chat on WhatsApp
@@ -58,12 +68,8 @@ function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-muted-foreground">Studio, by appointment</dt>
+              <dt className="text-sm text-muted-foreground">In person, by appointment</dt>
               <dd className="mt-1">{contact.address}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-muted-foreground">Hours</dt>
-              <dd className="mt-1">{contact.hours}</dd>
             </div>
           </dl>
         </div>
@@ -74,20 +80,33 @@ function ContactPage() {
             <input name="name" required autoComplete="name" className={fieldClass} />
           </label>
 
-          <label className="grid gap-2">
-            Dance form
-            <select name="discipline" className={fieldClass}>
-              <option>Not sure yet</option>
-              {forms.map((form) => (
-                <option key={form.id}>{form.name}</option>
-              ))}
-            </select>
-          </label>
+          <div className="grid gap-2">
+            <label htmlFor="discipline">Dance form</label>
+            <Select name="discipline" defaultValue={undecided}>
+              <SelectTrigger
+                id="discipline"
+                className="h-auto rounded-sm border-foreground/30 bg-background px-4 py-3 text-base shadow-none focus:border-primary focus:ring-2 focus:ring-primary [&>svg]:size-5 [&>svg]:text-primary [&>svg]:opacity-100"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="w-(--radix-select-trigger-width) rounded-sm border-primary bg-background shadow-none">
+                {[undecided, ...forms.map((form) => form.name)].map((option) => (
+                  <SelectItem
+                    key={option}
+                    value={option}
+                    className="cursor-pointer py-3 pl-3 text-base focus:bg-primary focus:text-primary-foreground"
+                  >
+                    {option}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
           <ChoiceField
             legend="Where would you like to learn?"
             name="mode"
-            options={["In the studio", "Online"]}
+            options={["In person", "Online"]}
           />
           <ChoiceField
             legend="Experience"
@@ -107,16 +126,21 @@ function ContactPage() {
 
           <button
             type="submit"
-            className="rounded-full bg-primary py-4 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            data-tone="burgundy"
+            data-size="md"
+            className="enquire-button cursor-pointer"
           >
-            Continue on WhatsApp
+            <span className="enquire-pill">
+              <WhatsAppIcon className="size-[55%]" />
+            </span>
+            <span className="enquire-label">Continue on WhatsApp</span>
           </button>
 
           <div aria-live="polite">
             {sentLink && (
               <p className="bg-blush p-5 leading-relaxed text-burgundy">
-                Your message is ready in WhatsApp. Press send there to reach us. If WhatsApp did not
-                open,{" "}
+                Your message is ready in WhatsApp. Press send there to reach Muktashree. If WhatsApp
+                did not open,{" "}
                 <a href={sentLink} target="_blank" rel="noreferrer" className="text-link">
                   open it here
                 </a>

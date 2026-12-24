@@ -1,13 +1,12 @@
-import { Facebook, Instagram, Youtube } from "lucide-react";
+import { Instagram, Youtube } from "lucide-react";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { academyData } from "@/data/academy";
 import { cn } from "@/lib/utils";
 
-const { instagram, facebook, youtube } = academyData.contact.socials;
+const { instagram, youtube } = academyData.contact.socials;
 
 const socials = [
   { name: "Instagram", href: instagram, icon: Instagram },
-  { name: "Facebook", href: facebook, icon: Facebook },
   { name: "YouTube", href: youtube, icon: Youtube },
 ];
 
